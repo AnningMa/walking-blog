@@ -1,0 +1,32 @@
+# Jekyll 构建产物与 Ruby 本地依赖
+/_site/
+/.jekyll-cache/
+/.jekyll-metadata
+/.sass-cache/
+/.bundle/
+/vendor/
+
+# 编辑器、操作系统临时文件
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.log
+
+# 本机环境变量、凭据和工具缓存
+.env
+.env.*
+!.env.example
+/.aws
+/.ssh/
+/.git-credentials
+/.codex/
+/.agents/
+/.impeccable/
+
+# 本地预览和打包文件
+/artifacts/
+/blog-source.zip
