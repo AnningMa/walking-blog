@@ -7,7 +7,8 @@
 /vendor/
 
 # 编辑器、操作系统临时文件
-/.vscode/
+/.vscode/*
+!/.vscode/settings.json
 /.idea/
 .DS_Store
 Thumbs.db

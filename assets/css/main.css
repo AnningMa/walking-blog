@@ -1,6 +1,6 @@
 /* 基础与配色 */
 :root {
-  color-scheme: light; --paper: #f4f3f0; --ink: #40382f; --muted: #685b4b; --accent: #78483c;
+  color-scheme: light; --paper: #f4f3f0; --ink: #28231f; --muted: #4c4339; --accent: #78483c;
   --line: rgb(110 88 60 / 25%); --soft: rgb(144 114 70 / 8%);
   --serif: "EB Garamond","Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong",SimSun,serif;
   --sans: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
@@ -8,11 +8,17 @@
 * { box-sizing: border-box; }
 html { font-size: 16px; scroll-padding-top: 2rem; }
 body {
-  min-height: 100svh; display: flex; flex-direction: column; margin: 0;
-  background: var(--paper) url("../paper.webp") center top / 600px 600px repeat;
+  min-height: 100svh; display: flex; flex-direction: column; margin: 0; position: relative;
+  background: var(--paper);
   isolation: isolate;
   color: var(--ink); font-family: var(--serif); line-height: 1.85;
   -webkit-font-smoothing: antialiased;
+}
+/* 淡化纸张底纹，避免蓝线干扰正文；文字和红色页边线保持独立。 */
+body::after {
+  content: ""; position: absolute; inset: 0;
+  background: url("../paper.webp") center top / 600px 600px repeat;
+  opacity: .28; pointer-events: none; z-index: -2;
 }
 /* 页边线只显示一条，避免随背景平铺重复。 */
 body::before {
