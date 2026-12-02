@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<h1 class="sr-only" lang="en">Home</h1>
+{% if site.description != empty %}<p class="site-description">{{ site.description | escape }}</p>{% endif %}
+<ol class="post-list" aria-label="文章列表">
+  {% for post in site.posts limit:10 %}
+  <li class="post-list-item{% if post.cover %} has-cover{% endif %}">
+    <time class="entry-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+    {% if post.cover %}
+    <a class="entry-cover" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }}">
+      <img src="{{ post.cover | relative_url }}" alt="{{ post.cover_alt | default: '' | escape }}" width="600" height="750" loading="lazy">
+    </a>
+    {% endif %}
+    <article class="entry-content">
+      {% if post.categories.size > 0 %}<div class="entry-meta">{{ post.categories | join: ' · ' | escape }}</div>{% endif %}
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+      {% assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace %}
+      {% if summary != empty %}<p>{{ summary | truncate: 100 | escape }}</p>{% endif %}
+    </article>
+  </li>
+  {% endfor %}
+</ol>

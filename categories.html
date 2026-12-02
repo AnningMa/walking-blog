@@ -1,0 +1,21 @@
+---
+layout: default
+title: 分类
+permalink: /categories/
+---
+<h1 class="sr-only" lang="en">Categories</h1>
+{% assign categories = site.categories | sort %}
+{% if categories.size > 0 %}
+<nav class="category-index" aria-label="文章分类">
+  {% for category in categories %}<a href="#category-{{ forloop.index }}">{{ category[0] | escape }} <span>{{ category[1].size }}</span></a>{% endfor %}
+</nav>
+{% for category in categories %}
+<section class="category-section" aria-labelledby="category-{{ forloop.index }}">
+  <h2 class="list-heading" id="category-{{ forloop.index }}">{{ category[0] | escape }}</h2>
+  <ol class="archive-list">
+    {% assign posts = category[1] | sort: 'date' | reverse %}
+    {% for post in posts %}<li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endfor %}
+  </ol>
+</section>
+{% endfor %}
+{% endif %}

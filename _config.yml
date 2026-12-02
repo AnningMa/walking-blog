@@ -1,0 +1,19 @@
+title: 和语言漫步的日记
+author: AnningMa
+description: ""
+url: https://anningma.github.io
+baseurl: /walking-blog
+lang: zh-CN
+timezone: Europe/Paris
+permalink: /:year/:month/:day/:title/
+strict_front_matter: true
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

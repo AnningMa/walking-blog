@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-header">
+    <div class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y年%m月%d日' }}</time>{% for category in page.categories %}<span>{{ category | escape }}</span>{% endfor %}</div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="post-description">{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+  <nav class="post-pagination" aria-label="文章翻页">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>上一篇</span><strong>{{ page.previous.title | escape }}</strong></a>{% else %}<a href="{{ '/archive/' | relative_url }}"><strong>所有文章</strong></a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span>下一篇</span><strong>{{ page.next.title | escape }}</strong></a>{% else %}<a href="{{ '/' | relative_url }}"><strong>回到首页</strong></a>{% endif %}
+  </nav>
+</article>
