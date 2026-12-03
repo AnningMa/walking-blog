@@ -10,6 +10,7 @@
 /.vscode/*
 !/.vscode/settings.json
 /.idea/
+.page/
 .DS_Store
 Thumbs.db
 *.swp

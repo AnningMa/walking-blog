@@ -14,6 +14,7 @@ defaults:
     values:
       layout: post
 exclude:
+  - _posts/.page
   - Gemfile
   - Gemfile.lock
   - vendor
